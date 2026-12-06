@@ -12,7 +12,7 @@
     "loteria-retro": { name: "Lotería Retro", price: 13000 },
     "baraja-chavo": { name: "Baraja del Chavo", price: 11500 },
     "loteria-chespirito": { name: "Lotería del Chespirito", price: 12500 },
-    "gran-banco": { name: "Gran Banco Clásico", price: 18500 },
+    "gran-banco": { name: "Gran Banco Clásico", price: 19000 },
     "kawaii": { name: "Amigos Kawaii", price: 3000 },
     "dulce-aventura": { name: "Candy Candy", price: 3000 },
     "panda": { name: "Panda Retro", price: 3000 },

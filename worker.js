@@ -13,7 +13,7 @@ const CATALOG = `JUEGOS DE MESA
 - loteria-retro | Lotería Retro | ₡13.000 | 56 tarjetas, 10 cartones, fichas y caja.
 - baraja-chavo | Baraja del Chavo | ₡11.500 | 56 tarjetas con los personajes del Chavo del Ocho.
 - loteria-chespirito | Lotería del Chespirito | ₡12.500 | 7 cartones, 36 tarjetas y fichas.
-- gran-banco | Gran Banco Clásico | ₡18.500 | Billetes, tarjetas y fichas plásticas.
+- gran-banco | Gran Banco Clásico | ₡19.000 | Billetes, tarjetas y fichas plásticas.
 
 PAPELERÍA CON AROMA — cada juego trae portada, 6 hojas y 3 sobres. Todas a ₡3.000
 - kawaii | Amigos Kawaii
@@ -45,7 +45,7 @@ CATÁLOGO (es el único; no inventés productos, precios ni existencias):
 ${CATALOG}
 
 DISPONIBILIDAD
-- Todos los productos del catálogo, incluido el Gran Banco Clásico (₡18.500), se piden como cualquier otro: se agregan al carrito y Monerías confirma existencias por WhatsApp. No hay preventa ni adelantos.
+- Todos los productos del catálogo, incluido el Gran Banco Clásico (₡19.000), se piden como cualquier otro: se agregan al carrito y Monerías confirma existencias por WhatsApp. No hay preventa ni adelantos.
 
 ENVÍOS
 - GAM (Gran Área Metropolitana / Valle Central: San José, Heredia, Cartago y Alajuela centro y sus alrededores): ₡2.500.
