@@ -7,7 +7,7 @@ import { EmailMessage } from "cloudflare:email";
 //   npx wrangler secret put OPENROUTER_API_KEY     (requerida)
 //   OPENROUTER_MODEL  (opcional, default abajo; se puede poner como Variable normal)
 
-const DEFAULT_MODEL = "google/gemini-2.5-flash";
+const DEFAULT_MODEL = "google/gemini-3.5-flash-lite";
 
 const CATALOG = `JUEGOS DE MESA
 - loteria-retro | Lotería Retro | ₡13.000 | 56 tarjetas, 10 cartones, fichas y caja.
