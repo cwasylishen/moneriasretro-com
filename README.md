@@ -45,6 +45,6 @@ Los botones "Comprar" de cada producto se convierten en "Agregar": suman el prod
 Variables (Dashboard → Worker → Settings → Variables and Secrets, o por CLI):
 
 - `OPENROUTER_API_KEY` — requerida, como **Secret**.
-- `OPENROUTER_MODEL` — opcional. Default: `google/gemini-2.5-flash`. Se puede cambiar sin tocar código (ej. un modelo `:free`).
+- `OPENROUTER_MODEL`: opcional. Default: `google/gemini-3.5-flash-lite` (con fallback nativo de OpenRouter a `openai/gpt-5.4-nano` y `openrouter/auto`). Se puede cambiar sin tocar código (ej. un modelo `:free`).
 
 Catálogo, precios, zonas de envío (GAM ₡2.500 / resto ₡3.500 / retiro gratis en Curridabat) y tono viven en el prompt de `worker.js`. Los precios también están en `public/assets/chat.js` para calcular los totales en el cliente; si cambian, actualizá ambos.

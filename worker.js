@@ -8,6 +8,10 @@ import { EmailMessage } from "cloudflare:email";
 //   OPENROUTER_MODEL  (opcional, default abajo; se puede poner como Variable normal)
 
 const DEFAULT_MODEL = "google/gemini-3.5-flash-lite";
+const FALLBACK_MODELS = [
+  "openai/gpt-5.4-nano",
+  "openrouter/auto"
+];
 
 const CATALOG = `JUEGOS DE MESA
 - loteria-retro | Lotería Retro | ₡13.000 | 56 tarjetas, 10 cartones, fichas y caja.
@@ -125,7 +129,8 @@ function cleanActions(arr) {
 
 async function handleChat(request, env) {
   const apiKey = env.OPENROUTER_API_KEY;
-  const model = env.OPENROUTER_MODEL || DEFAULT_MODEL;
+  const primaryModel = (env.OPENROUTER_MODEL || "").trim() || DEFAULT_MODEL;
+  const models = Array.from(new Set([primaryModel, ...FALLBACK_MODELS]));
   if (!apiKey) return fallback();
 
   let body;
@@ -152,21 +157,40 @@ async function handleChat(request, env) {
         "X-Title": "Monerias Retro"
       },
       body: JSON.stringify({
-        model,
+        models,
         temperature: 0.4,
         max_tokens: 700,
         response_format: { type: "json_object" },
         messages: [{ role: "system", content: system }, ...messages]
       })
     });
-  } catch (e) { return fallback(); }
+  } catch (e) {
+    console.error("openrouter_upstream_error", JSON.stringify({ route: "/api/chat", status: "network_error", primary: primaryModel, models }));
+    return fallback();
+  }
 
-  if (!res.ok) return fallback();
+  if (!res.ok) {
+    console.error("openrouter_upstream_error", JSON.stringify({ route: "/api/chat", status: res.status, primary: primaryModel, models }));
+    return fallback();
+  }
 
   let data;
-  try { data = await res.json(); } catch (e) { return fallback(); }
+  try {
+    data = await res.json();
+  } catch (e) {
+    console.error("openrouter_upstream_error", JSON.stringify({ route: "/api/chat", status: "invalid_json", primary: primaryModel, models }));
+    return fallback();
+  }
+
+  if (data && data.model && data.model !== primaryModel) {
+    console.warn("openrouter_fallback_used", JSON.stringify({ route: "/api/chat", primary: primaryModel, served: data.model }));
+  }
+
   const content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
-  if (!content) return fallback();
+  if (!content) {
+    console.error("openrouter_upstream_error", JSON.stringify({ route: "/api/chat", status: "empty_content", primary: primaryModel, models }));
+    return fallback();
+  }
 
   const parsed = parseModelJson(content);
   if (!parsed) {
